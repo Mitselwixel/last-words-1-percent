@@ -24,7 +24,9 @@ def fail(message):
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # An empty MAKEFUN_OUTPUT_DIR is the same as unset: fall back to /output
+    # instead of writing entry.txt relative to the working directory.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
